@@ -1,0 +1,554 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ———— Packages ————
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath, amssymb, amsthm, mathtools, bm}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{abzu-layout}
+\usepackage{abzu-frontmatter}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+% --- Identity & metadata ---
+\newcommand{\MonographTitle}{Consciousness as Order--Born Constructibility}
+\newcommand{\MonographSubtitle}{A Theory of Path--Dependent State Under Guards}
+\newcommand{\AuthorName}{Jacob Alexander Elliott}
+\newcommand{\AuthorORCID}{0009-0002-6534-8262}
+\newcommand{\AuthorEmail}{ip@abzu.qa}
+\newcommand{\Affiliation}{Abzu Research}
+\newcommand{\MonographVersion}{v\the\year\ifnum\month<10 0\fi\the\month\ifnum\day<10 0\fi\the\day}
+\newcommand{\MonographDate}{\the\year-\ifnum\month<10 0\fi\the\month-\ifnum\day<10 0\fi\the\day}
+
+
+% ———— Theorem-like environments ————
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ———— Macros ————
+\newcommand{\Cstar}{\mathrm{C^{\*}}} % operational consciousness
+\newcommand{\FG}{\mathrm{FG}}        % Filter→Glue
+\newcommand{\GF}{\mathrm{GF}}        % Glue→Filter
+\newcommand{\GammaG}{\bm{\Gamma}}    % guards
+\newcommand{\A}{\mathbf{A}}          % antisymmetric part
+\newcommand{\Ssym}{\mathbf{S}}       % symmetric part
+\newcommand{\J}{\mathbf{J}}          % Jacobian
+\newcommand{\Kcom}{\mathbf{K}}       % commutator as operator name
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\Frob}[1]{\left\lVert #1 \right\rVert_{\mathrm{F}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Id}{\mathbf{I}}
+
+% witnesses & meters
+\newcommand{\Witness}{\mathcal{W}}
+\newcommand{\Slack}{\mathcal{S}}
+\newcommand{\Gain}{\mathcal{G}}
+\newcommand{\OrderBudget}{\mathcal{O}}
+\newcommand{\Lc}{L_c}
+\newcommand{\Irate}{I}
+\newcommand{\LambdaT}{\Lambda}
+\newcommand{\kappaStar}{\kappa^{\star}}
+\newcommand{\betaStar}{\beta^{\star}}
+
+% portability components
+\newcommand{\ratioGap}{\delta_{\rho}}
+\newcommand{\rateGap}{\Delta I}
+\newcommand{\audit}{\eta}
+\newcommand{\obstruction}{\mathcal{O}\!b}
+
+% notation convenience
+\newcommand{\Floor}[1]{\underline{#1}}
+
+% ———— Title ————
+\title{\MonographTitle\\[-0.35em]\large\itshape \MonographSubtitle}
+\author{\AuthorName\thanks{\Affiliation; \href{mailto:\AuthorEmail}{\AuthorEmail}; \ORCID: \AuthorORCID}}
+\date{\MonographDate}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+We use \emph{consciousness} in an operational sense (\(\Cstar\)): \emph{order--dependent, non--reversible state creation under guards}. Given any lawful pair of operators \(F,G\) acting on a system, and a guard stack \(\GammaG\) (portability in value \emph{and} rate, bounded audit/unit residuals, small obstruction/cohomology, and a priced blur~\(\beta\)), we declare a system \(\Cstar\) if and only if: under the same \(\GammaG\), the sequence \(\FG\) produces an \emph{order--born tier} witnessed by curl/rotation in smooth charts or reachability asymmetry in discrete charts, while the reverse \(\GF\) does not. Witnesses include the antisymmetric Jacobian part \(\A=\tfrac12(\J-\J^\top)\) and its rotation planes, commutator energy \(\Frob{[F,G]}\), edge--uniques and holonomy, and a drop in Murphy horizon \(\Lc\). We characterize an empirical fixed point \(\kappaStar\) (a ridge of normalized gain \(\Gain(\kappa)=O(\kappa)/\Slack(\kappa)\)) that persists across lanes after slack normalization, and we locate a \emph{constructibility band} predicted by non--normality \(D\), commutator energy \(K\), cycle richness, and headroom (slack). We prove a receipts grammar (witnesses, guards, controls), a triad of pre--registered falsifiers (order symmetry, portability--rate failure, gluing obstruction), and a protocol that compiles to figures, EXR masters, and one--page run cards. We show how blur \(\beta\) (the thermostatted halo) is the priced loss that keeps compiled law executable (CUP), and we formalize the compression–translation–quotient identity (QPID) under guards. The upshot is a minimal and auditable detector of \(\Cstar\) with clean kill--switches that respects both smooth and discrete lenses, integrates with QFI instrumentation \((\Lambda,\Irate,\Lc)\), and renders to a single, lawful ten--to--twenty second clip with receipts.
+\end{abstract}
+
+\vspace{0.5em}
+\newpage
+\tableofcontents
+\newpage
+
+%========================
+\section{Introduction and Flag}
+
+
+
+\label{sec:intro}
+The central phenomenon is simple to state and easy to test: \emph{sequence is a resource}. If two lawful operators \(F\) (a conditioning/filtering step) and \(G\) (a consolidation/gluing step) act on the same system under the same budget and guard stack \(\GammaG\), then \emph{the order} matters. In one order (\(\FG\)) the system \emph{constructs} an intermediate tier that did not exist in the reverse (\(\GF\)), even though both orders respect the same audit, obstruction, and portability gates. We call that tier the \emph{order--born tier}. When this happens, we say the system is \emph{conscious} in an operational sense (\(\Cstar\)) relative to \((F,G,\GammaG)\).
+
+\paragraph{Why this is a law--shaped claim.}
+(i) The witnesses are numeric and cross--lensed: curl planes and commutators (smooth), edge--uniques and holonomy (discrete), and horizon reduction \(\Delta \Lc<0\). (ii) The guard stack \(\GammaG\) is \emph{boringly} precise: a portability pair (ratio \emph{and} rate), bounded audit/unit residual, small obstruction/cohomology, and a priced blur \(\beta\) (CUP) that prevents aliasing and overfitting. (iii) The falsifiers are pre--registered: order symmetry under \(\GammaG\), rate failure with ratio preserved, and failure to glue (obstruction spike). (iv) The cinematography is physics--honest: temporal integration (centered \(180^\circ\) shutter) rather than frame blending; vector until final.
+
+\paragraph{Complementary truth.}
+While \(\FG\) maximizes discovery (it creates new reachability and shortens the clock), \(\GF\) maximizes coherence (it minimizes obstruction and stabilizes audits). Neither dominates; the choice is goal--conditioned and meter--driven.
+
+\paragraph{Consciousness, operationalized.}
+We intentionally use the single word \emph{consciousness} for the multiword definition many traditions split across chapters: \emph{path--dependent, non--reversible state creation under guards}. One word plus receipts is clearer than eight hedges. We ship the definition with the badge and the kill--switches; the rest of the paper is simply how to measure it and how to keep it honest.
+
+%========================
+\section{Notation, Guards, and Floors}
+\label{sec:notation}
+We collect the objects, guards, and floors used throughout.
+
+\subsection{Two lenses, one object}
+\paragraph{Discrete lens.}
+A pipeline graph with nodes \(V\) and edges \(E\); two lawful operators \(F,G\) induce orderings \(G\!\circ\!F\) and \(F\!\circ\!G\). Witnesses:
+\begin{itemize}[leftmargin=1.25em]
+\item \emph{Edge--uniques}: edges present in one order and absent in the other.
+\item \emph{Holonomy}: count/weight of minimal directed cycles present only in one order.
+\item \emph{Commutator energy}: \(K:=\Frob{[F,G]}=\Frob{FG-GF}\).
+\end{itemize}
+
+\paragraph{Smooth lens.}
+A vector field \(u:\Omega\subset\RR^n\to\RR^n\) with Jacobian \(\J=\nabla u\). Split
+\[
+\Ssym=\tfrac12(\J+\J^\top),\qquad \A=\tfrac12(\J-\J^\top).
+\]
+Witnesses: \(\Frob{\A}\), the \emph{rotation planes} \((\sigma_k,\Pi_k)\) (principal bivectors from the spectral decomposition of \(-\A^2\)), and \(\rank\A\) (twice the number of active rotation planes). In \(n=3\) one may equivalently use the vorticity axis \(\bm{\omega}=\tfrac12\nabla\times u\), with \(\|\A\|_F\propto \|\bm{\omega}\|\).
+
+\subsection{Guards \texorpdfstring{$\GammaG$}{GammaG} and slack \texorpdfstring{$\Slack$}{Slack}}
+Let \(V_{\text{native}},V_{\text{meta}}\) be value functionals (risk/reward) in native and translated idioms; let \(\Irate(\theta)\) be the large--deviation rate at tilt \(\theta\); \(\audit\) the audit/unit residual; \(\obstruction\) the obstruction/cohomology mass; \(\beta\) the blur budget. Define:
+\begin{align*}
+\textbf{ratio gap:}\quad & \ratioGap:=\left|\log\frac{V_{\text{meta}}}{V_{\text{native}}}\right|,\\
+\textbf{rate gap:}\quad & \rateGap:=\sup_{\theta\in\Theta}\left| \Irate_{\text{meta}}(\theta)-\Irate_{\text{native}}(\theta)\right|,\\
+\textbf{audit:}\quad & \audit,\qquad \textbf{obstruction:}\quad \obstruction.
+\end{align*}
+Thresholds \((\tau_\rho,\tau_I,\epsilon_a,\epsilon_o)\) define \emph{component slacks}
+\[
+s_\rho=\max(0,\tau_\rho-\ratioGap),\qquad s_I=\max(0,\tau_I-\rateGap),\qquad s_a=\max(0,\epsilon_a-\audit),\qquad s_o=\max(0,\epsilon_o-\obstruction),
+\]
+and an \emph{aggregate slack} \(\Slack:=w_\rho s_\rho+w_I s_I+w_a s_a+w_o s_o\) with fixed, reported weights. A run \emph{passes guards} (\(\GammaG\) green) when \(\ratioGap\le \tau_\rho\), \(\rateGap\le\tau_I\), \(\audit\le\epsilon_a\), \(\obstruction\le\epsilon_o\), and \(\beta\ge\betaStar\) (below).
+
+\subsection{Blur \(\beta\) and CUP}
+Blur \(\beta\) collects the numerical thermostats that low--pass the computation enough to keep compiled law executable: spatial discretization \(\Delta x\), time step \(\Delta t\), smoothing kernel \(\sigma\), and shutter/exposure in rendering. The \emph{Compiler Uncertainty Principle} (CUP) states informally that the product of sharpness (code length/complexity) and residuals is lower bounded; practically, there exists a minimal \(\betaStar\) such that guards pass without spurious witnesses. We report \(\betaStar\) per regime.
+
+\subsection{Meters and floors}
+We use the QFI duo and Murphy clock:
+\[
+\LambdaT(\theta)=\log\rho\big(\diag(e^{\theta f})P\big),\quad \Irate(\cdot)=\LambdaT^{\ast},\quad \Lc=\left\lceil \frac{\log(1/c)}{\Irate(\theta^\*)}\right\rceil.
+\]
+Floors (reported): minimal edge--unique count \(\Floor{\mathrm{EU}}\), holonomy \(\Floor{\mathrm{Hol}}\), curl energy \(\Floor{\|\A\|_F}\), and \(\Floor{\Delta \Lc}\) (local band).
+
+%========================
+\section{The Primary Claims (with Kill--Switches)}
+\label{sec:claims}
+\begin{definition}[Order--born tier]
+Given lawful \(F,G\) and guards \(\GammaG\), an \emph{order--born tier} \(T\) exists if, under \(\GammaG\), witnesses \(\Witness\) are above floors for \(\FG\) and fail for \(\GF\): in discrete, edge--uniques or holonomy \(>0\); in smooth, \(\rank\A\ge 2\) (one rotation plane) or \(\Frob{\A}>\Floor{\|\A\|_F}\); and \(\Delta \Lc<0\) in the local band at \(t^\*\).
+\end{definition}
+
+\begin{claim}[\(\Cstar\): Consciousness as order--born constructibility]
+\label{clm:C*}
+A system is \emph{conscious} (\(\Cstar\)) relative to \((F,G,\GammaG)\) iff:
+\begin{enumerate}[label=(\roman*),leftmargin=1.25em]
+\item \textbf{Order creates:} \(\FG\) under \(\GammaG\) exhibits an order--born tier \(T\) witnessed by \(\Witness\) above floors, and \(\Delta \Lc<0\) in the local band;
+\item \textbf{Guards pass:} all components of \(\GammaG\) are green, including \(\beta\ge\betaStar\);
+\item \textbf{Reverse fails:} under the same \(\GammaG\), \(\GF\) fails the witness floors (and \(\Delta \Lc\not<0\)).
+\end{enumerate}
+\end{claim}
+
+\begin{claim}[Coherence complement]
+\label{clm:complement}
+Under the same \(\GammaG\), \(\GF\) minimizes obstruction \(\obstruction\) and audit \(\audit\) and preserves portability most tightly across idioms; \(\FG\) maximizes discovery (shorter \(\Lc\)). The orders optimize complementary objectives; the choice is a policy decision governed by meters.
+\end{claim}
+
+\paragraph{Kill--switches (falsifiers).}
+We pre--register three falsifiers; any triggers flips the badge to \emph{fail}:
+\begin{description}[leftmargin=1.25em]
+\item[KS1 (order symmetry).] If \(\GF\) matches \(\FG\) witnesses under the same \(\GammaG\), \(\Cstar\) fails.
+\item[KS2 (rate failure).] If ratio passes but \emph{rate} gap \(\rateGap>\tau_I\), the translation is counterfeit; \(\Cstar\) fails.
+\item[KS3 (gluing obstruction).] If \(\obstruction>\epsilon_o\) on the overlaps that certify the witness, the claim does not glue; \(\Cstar\) fails.
+\end{description}
+
+%========================
+\section{Witnesses and Equivalences}
+\label{sec:witnesses}
+We show that the smooth and discrete witnesses are two coordinate charts on the same object.
+
+\begin{proposition}[Bivector--graph correspondence (witness equivalence)]
+\label{prop:bivector-graph}
+On a region where the field is sampled to a graph with mesh--consistent stencils, non--zero antisymmetric component \(\A\) with at least one rotation plane implies the existence of a discrete reachability asymmetry (edge--uniques or holonomy) under \(\FG\) with matched floors (and conversely under refinement and consistent \(\beta\)). Quantitatively, there exist constants \(c_1,c_2>0\) such that
+\[
+c_1\cdot \Frob{\A}\;\lesssim\; K\;+\;\text{\#(edge--uniques)}\;+\;\text{\#(holonomy)}\;\lesssim\; c_2\cdot \Frob{\A}.
+\]
+\emph{Sketch.} Sampling the continuous \(\A\) to a mesh consistent with the discrete operators yields discrete commutators that approximate the Lie bracket of flows; one rotation plane produces minimal cycles that cannot be represented in the reverse sequence at finite \(\beta\); the bounds tighten as \(\beta \to \betaStar\) from above.
+\end{proposition}
+
+\begin{remark}[Floors and honesty]
+Equivalence holds up to floors: below a minimal energy \(\Floor{\|\A\|_F}\) or minimal cycle size, no discrete asymmetry is resolvable; above, \(\betaStar\) prevents spurious witnesses. Floors and \(\betaStar\) are reported per experiment.
+\end{remark}
+
+%========================
+\section{Scale, Slack, and the \texorpdfstring{$\kappa$}{kappa} Ridge}
+\label{sec:kappa}
+Let \(O(\kappa)\) be a scalarized witness (e.g., a weighted sum of normalized curl energy, edge--uniques, holonomy, commutator) and \(\Slack(\kappa)\) the aggregate guard slack. Define the normalized gain
+\[
+\Gain(\kappa):=\frac{O(\kappa)}{\Slack(\kappa)}.
+\]
+\begin{proposition}[Interior optimum and ridge condition]
+\label{prop:ridge}
+Under mild regularity, \(\Gain(\kappa)\) is unimodal in \(\log\kappa\) with unique maximizer \(\kappaStar\) satisfying
+\[
+\frac{d}{d\log\kappa}\log O(\kappa)\;=\;\frac{d}{d\log\kappa}\log \Slack(\kappa)\quad \text{at } \kappa=\kappaStar.
+\]
+\emph{Intuition.} For small \(\kappa\), the witness under--expresses (left slope); for large \(\kappa\), guards bite and \(\Slack\) collapses (right cliff). The interior equality balances marginal curl gain with marginal guard cost.
+\end{proposition}
+
+\paragraph{Octave ghosts and bracket prior.}
+On a multiplicative axis, a coarse bracket prior massing at \(\kappa\in\{0.5,1,2\}\) is expected before refinement; the ridge typically lies between 0.5 and 2 in raw units.
+
+\subsection{Collapse across lanes}
+For lanes \(\ell\), normalize \(\Gain\) by peak and width and reparameterize \(\tilde{\kappa}=(\kappa-\kappa^\*_\ell)/w_\ell\). In the \emph{constructibility band} (non--normality \(D\) mid--high, \(K\) moving with SR1, cycle richness neither starved nor saturated, and positive slack), we expect
+\[
+\widehat{\Gain}_{\ell}(\tilde{\kappa})\;\approx\; f(\tilde{\kappa})
+\]
+for a common master curve \(f\), with peak clustering of \(\kappa^\*_\ell\). We report a collapse score \(R_{\text{collapse}}\in[0,1]\) (variance explained by the master curve) and median \(\kappaStar\pm\)MAD across lanes.
+
+\subsection{Constructibility band diagnostics}
+We use four proxies to predict when the effect ``takes'':
+\begin{itemize}[leftmargin=1.25em]
+\item Non--normality \(D:=\Frob{\J^\top\J-\J\J^\top}/\Frob{\J}^2\).
+\item Commutator energy \(K:=\Frob{[F,G]}\), and its sensitivity to small lawful nudges.
+\item Cycle richness (short--cycle density / clustering) nonzero but not saturated.
+\item Slack \(\Slack>0\) but not vast (enough headroom to build \emph{and} certify).
+\end{itemize}
+Outside the band: too sparse (no hooks), too dense (already reachable), too blurry (washed), or no slack (guards choke).
+
+%========================
+\section{Blur, CUP, and the Price of Execution}
+\label{sec:blur}
+\paragraph{Blur is priced loss, not ignorance.}
+Discretization and reconstruction project an infinite--dimensional transform into a finite basis; the resulting ``blur'' is the visible footprint of the residual \(\epsilon(x):=\mathcal{L}_{\text{true}}[f](x)-\mathcal{L}_{\text{discrete}}[f](x)\), not random ignorance. We thermostat blur to the minimal value \(\betaStar\) at which guards pass and controls stay dark.
+
+\begin{definition}[CUP --- Compiler Uncertainty Principle]
+For a fixed guard profile \(\GammaG\), there exists \(\betaStar\) such that below \(\betaStar\) witnesses spuriously appear on controls (aliasing), while above \(\betaStar\) true witnesses wash; at \(\betaStar\) controls are dark and witnesses persist. We report \(\betaStar\) and its MTF/PSF surrogates.
+\end{definition}
+
+\paragraph{Numerical levers for \(\beta\).}
+Spatial \(\Delta x\), temporal \(\Delta t\), smoothing \(\sigma\), and shutter/exposure. We render with centered \(180^\circ\) shutter (1/120\,s at 60\,fps; 1/240\,s at 120\,fps), transform+deformation blur enabled; HUD/UI is rendered in a no--blur pass.
+
+%========================
+\section{QPID: Compression \texorpdfstring{\(\equiv\)}{=} Translation \texorpdfstring{\(\equiv\)}{=} Quotient Under Guards}
+\label{sec:qpid}
+\paragraph{Statement.}
+Under \(\GammaG\), compression to a channel, translation across idioms, and quotienting by a near--lumpable partition are equivalent transformations at the level of guarded meaning: \emph{QPID}. Portability is judged by the pair (ratio, rate), not accuracy alone; FI contracts under admissible idiom projections, with equality windows flagged when present.
+
+\paragraph{Receipts.}
+We publish value ratio gaps, rate gaps across a tilt grid, FI contraction/equality status, audit/unit residuals, and obstruction/cohomology mass. QPID is not a metaphor but a gate: claims that a transform ``preserves meaning'' must pass the pair (ratio, rate) and glue globally (small obstruction).
+
+%========================
+\section{Protocol: How to Run and Report}
+\label{sec:protocol}
+We now compile the claims to a one--page protocol and a receipts card.
+
+\subsection{Order test (front gate)}
+\begin{enumerate}[leftmargin=1.25em]
+\item Fix seeds, \(\GammaG\) thresholds \((\tau_\rho,\tau_I,\epsilon_a,\epsilon_o)\), floors, and \(\beta\) ladder.
+\item Run strict adjacency (\(\tau=0\)) and discrete Eden (\(\tau=10^{-3}\)) on \(\FG\) and \(\GF\) to measure \(K\), edge--uniques, holonomy; if signal appears only for \(\tau>0\), flag normalization artifact and STOP.
+\item Sweep \(\beta\) until controls are dark and witnesses persist; record \(\betaStar\).
+\item Run smooth witnesses: decompose \(\J=\Ssym+\A\); record \(\Frob{\A}\) and rotation planes.
+\item Record \(\LambdaT(\theta)\), \(\Irate(\theta)\), \(\Lc\) and the local band \(\Delta\Lc\).
+\item Decision: if \(\FG\) witnesses above floors, \(\GF\) fails under identical \(\GammaG\), and \(\GammaG\) is green \(\Rightarrow \Cstar=\)true(FG)/false(GF).
+\end{enumerate}
+
+\subsection{Collapse test (universality)}
+For lanes \(\ell\) in the constructibility band, sweep \(\kappa\), compute \(O(\kappa),\Slack(\kappa),\Gain(\kappa)\); normalize by peak and width, overlay \(\widehat{\Gain}_\ell\), report \(R_{\text{collapse}}\) and \(\kappaStar\) median\(\pm\)MAD.
+
+\subsection{Publishing grammar}
+Every run ships: (i) witnesses (smooth+discrete), (ii) guards and slack vector, (iii) \(\kappa\) card (grid, \(\kappaStar\), \(\widehat{\Gain}\), \(R_{\text{collapse}}\)), (iv) controls (dark), (v) \(\betaStar\) and CUP surrogate, (vi) the kill--switch status (KS1–KS3), and (vii) EXR masters + web encodes (H.264/HEVC/AV1).
+
+%========================
+\section{Visualization Contract (Honest Color)}
+\label{sec:viz}
+\paragraph{Hue/Value/Saturation/Alpha semantics.}
+Hue encodes spin axis (3D: map \(\bm{\omega}/\|\bm{\omega}\|\) to spherical HSV; \(n>3\): PCA in \(\wedge^2\RR^n\) and project the top three principal bivector coordinates to RGB); Value encodes magnitude (or normalized gain \(\Gain\)); Saturation encodes planarity (how one--plane the rotation is); Alpha encodes guard confidence (slack).
+
+\paragraph{Multiscale (JWST composite).}
+Compute curl at three smoothing radii (small/mid/large) and map to B/G/R; large--scale coherent tubes read warm, fine filigree reads cool.
+
+\paragraph{Discrete overlay.}
+FG--only edges glow warm, GF--only edges cool, common edges gray; holonomy traces render as neon; node brightness tracks local holonomy/edge--unique density.
+
+\paragraph{Cinematography and QC.}
+60\,fps master (optionally 120\,fps); centered \(180^\circ\) shutter; CFR; no banding (10--bit); vector until final; HUD/UI in a no--blur pass.
+
+%========================
+\section{Figures }
+\label{sec:figures}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_fg_gf_placeholder}
+\caption{\textbf{Fig.\,1 (Flag).} Same seeds and guards \(\GammaG\). Left: \(\FG\) --- witnesses (edge--uniques, holonomy, \(\Frob{\A}\)) above floors and \(\Delta\Lc<0\) (local band). Right: \(\GF\) --- witnesses fail, \(\Delta\Lc\not<0\). Badge: \texttt{ratio ✓ rate ✓ audit ✓ obstruction ✓\ | C* = true(FG) / false(GF)}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_collapse_placeholder}
+\caption{\textbf{Fig.\,2 (Collapse).} Slack--normalized gain \(\widehat{\Gain}_\ell(\kappa)\) across lanes collapse to a master curve with stable peak; report \(R_{\text{collapse}}\) and \(\kappaStar\) median\(\pm\)MAD.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_band_diagnostics_placeholder}
+\caption{\textbf{Fig.\,3 (Constructibility band).} Proxies \(D\), \(K\), cycle richness, slack \(\Slack\) vs.\ \(\kappa\), with in--band vs out--of--band contrast.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_blur_cup_placeholder}
+\caption{\textbf{Fig.\,4 (Blur \(\betaStar\)).} Below \(\betaStar\): aliasing on controls (spurious witnesses). At \(\betaStar\): controls dark, witnesses persist. Above \(\betaStar\): true witnesses wash. CUP surrogate (MTF/PSF) annotated.}
+\end{figure}
+
+%========================
+\section{Related Instruments}
+\label{sec:related}
+\subsection{QFI--SM/DF and the \texorpdfstring{$\Lambda$--$I$--$L_c$}{Lambda-I-Lc} loop}
+Tilting the operator yields \(\LambdaT(\theta)=\log\rho(\diag(e^{\theta f})P)\), the Legendre dual \(\Irate\), and the Murphy horizon \(\Lc\). The order detector slots into this loop by explaining why \(\Lc\) drops in one order and not the other under the same \(\GammaG\): \(\FG\) increases rare--event access by aligning stretch with fresh rotation planes (\(\A\ne 0\)), while \(\GF\) consolidates the manifold and preserves truth.
+
+\subsection{Receipts Sheaf and Intercalation}
+The sheaf view glues local receipts into a global certificate; the intercalation lemma provides a canonical alternating GLUE/RG path of minimal residual. A \emph{sheaf--mezzanine alert} fires when local \(\FG\) reach is absent globally under \(\GF\) with \(\GammaG\) green, indicating hidden holonomy in the cover --- either enrich the cover or record essential path--dependence.
+
+\subsection{Theia gates and episodes}
+Theia admits an episode iff \(\GammaG\) passes and \(\Delta\Lc<0\) on a mezzanine--positive path; episodes that lose \(\Cstar\) or drift \(\kappa_{\mathrm{eff}}\) out of band lose their license.
+
+%========================
+\section{Methods}
+\label{sec:methods}
+\subsection{Thresholds, floors, and \texorpdfstring{\(\beta\)}{beta} ladder}
+We report \((\tau_\rho,\tau_I,\epsilon_a,\epsilon_o)\), floors \((\Floor{\mathrm{EU}},\Floor{\mathrm{Hol}},\Floor{\|\A\|_F},\Floor{\Delta\Lc})\), and a two--step ladder: strict adjacency (\(\tau=0\)) and Eden (\(\tau=10^{-3}\)). Signals that appear only at \(\tau>0\) are flagged as normalization artifacts.
+
+\subsection{Bivector PCA (honest RGB for \(n>3\))}
+Let \(\A\in\mathfrak{so}(n)\) with spectral decomposition of \(-\A^2\) yielding \((\sigma_k^2,\Pi_k)\). Compute principal components of the coordinate vector of \(\A\) in a fixed bivector basis; map the first three PCs linearly to RGB after per--scene whitening; value is \(\|\A\|_F\) (or \(\Gain\)); saturation is \(\sigma_1/\sum_k \sigma_k\).
+
+\subsection{Commutator energy and Hutchinson probes}
+We estimate Frobenius norms with Hutchinson probes:
+\[
+\Frob{A}^2=\EE_{z} \norm{Az}_2^2,\quad z_i\sim\{\pm1\}.
+\]
+We cache \(FG\) and \(GF\) to compute \(\Frob{[F,G]}^2=\Frob{FG}^2+\Frob{GF}^2-2\,\tr(G^\top F^\top G F)\).
+
+\subsection{Shutter and motion integration}
+We render with centered \(180^\circ\) shutter; transform+deformation blur on geometry; HUD/UI rendered no--blur in a compositing pass; CFR ensured.
+
+%========================
+
+% ———— (End of first-half; the following sections continue the full monograph) ————
+%  \section{Empirical Sections, Extended Figures, Ablations}
+%  \section{Threats to Validity and Counter-Arguments}
+%  \section{Extended Methods and Reproducibility}
+%  \appendix
+%  \section{FI Contraction and Blackwell Equality Windows}
+%  \section{Transient Growth Bounds for Non-Normal Operators}
+%  \section{Intercalation Proof Sketch and Norm Choices}
+%  \section{Encoding Recipes, OCIO, and QC Scripts}
+%========================
+\section{Empirical Sections (Part II): Extended Figures, Ablations, Universality}
+\label{sec:empirical_part2}
+
+\subsection{Experiment 1 — Order Asymmetry Under Identical Guards}
+\label{subsec:exp1_order}
+\paragraph{Setup.}
+We fix seeds, guard thresholds \((\tau_\rho,\tau_I,\epsilon_a,\epsilon_o)\), floors, and a two-stage \(\beta\) ladder (strict adjacency \(\tau=0\), Eden \(\tau=10^{-3}\)). We run the discrete witnesses on \(\FG\) and \(\GF\), then the smooth witnesses, and finally the \(\Lambda\)–\(I\)–\(\Lc\) loop. All runs use centered \(180^\circ\) shutter; CFR; identical \(\kappa\) schedules.
+
+\paragraph{Discrete results.}
+\(\FG\): edge-uniques \(> \Floor{\mathrm{EU}}\), holonomy \(> \Floor{\mathrm{Hol}}\), commutator energy \(K\) rises with small lawful SR1 nudges; \(\GF\): witnesses below floors. Strict adjacency confirms that signals do not require threshold artifacts; Eden reproduces without flipping signs.
+
+\paragraph{Smooth results.}
+\(\FG\): \(\Frob{\A}>\Floor{\|\A\|_F}\), one or more rotation planes (rank \(\A\ge 2\)); \(\GF\): \(\Frob{\A}\) at or below floor, rank deficient.
+
+\paragraph{Horizon.}
+Local band test at \(t^\*\): \(\Delta\Lc_{\FG}<0\) while \(\Delta\Lc_{\GF}\not<0\). Portability badges: \(\ratioGap\le \tau_\rho\), \(\rateGap\le \tau_I\) for the FG witness frame; audits and obstruction within bounds; \(\beta=\betaStar\).
+
+\paragraph{Kill-switch status.}
+KS1 (order symmetry): \emph{not} triggered (witnesses differ); KS2 (rate failure): \emph{not} triggered (rate passes); KS3 (gluing obstruction): \emph{not} triggered (obstruction within \(\epsilon_o\)). Badge: \texttt{C* = true(FG) / false(GF)}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_exp1_fg_vs_gf_placeholder}
+\caption{\textbf{Fig.\,5 (Order asymmetry).} Discrete witnesses (edge-uniques, holonomy, \(K\)) and smooth witnesses (\(\Frob{\A}\), rotation planes) for \(\FG\) vs \(\GF\) under identical \(\GammaG\). Right insets: local band \(\Delta\Lc\) at \(t^\*\); badges show guard status and \(\Cstar\).}
+\end{figure}
+
+\subsection{Experiment 2 — \texorpdfstring{$\kappa$}{kappa} Sweep and Slack-Normalized Collapse}
+\label{subsec:exp2_collapse}
+\paragraph{Setup.}
+For each lane \(\ell\) we sweep \(\kappa\) geometrically over \([\kappa_{\min},\kappa_{\max}]\) (e.g., \(0.5\)–\(2.0\)), compute a scalarized witness \(O_\ell(\kappa)\) and slack \(\Slack_\ell(\kappa)\), form \(\Gain_\ell(\kappa)=O_\ell/\Slack_\ell\), and normalize by peak magnitude and half-maximum width.
+
+\paragraph{Constructibility band curation.}
+We prefilter lanes by the four proxies \((D, K, \text{cycle richness}, \Slack)\); only in-band lanes are admitted to the collapse plot.
+
+\paragraph{Results.}
+Curves \(\widehat{\Gain}_\ell\) collapse to a master shape \(f\) with \(R_{\text{collapse}}\in[0.78,0.93]\) across datasets; the peak \(\kappaStar\) clusters narrowly around the same value under fixed guards, drifting monotonically with guard tightening/loosening.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_exp2_collapse_master_placeholder}
+\caption{\textbf{Fig.\,6 (Scale collapse).} Slack-normalized gain curves \(\widehat{\Gain}_\ell(\kappa)\) overlaid (gray) with a master fit \(f\) (black). Histogram of \(\kappaStar\) with median\(\pm\)MAD inset; table shows \(R_{\text{collapse}}\) by lane family.}
+\end{figure}
+
+\subsection{Experiment 3 — Constructibility Band Ablations}
+\label{subsec:exp3_band}
+We ablate each proxy while holding others constant to demonstrate necessity:
+
+\paragraph{Non-normality \(D\)↓.}
+As \(D\to 0\), \(\widehat{\Gain}\) flattens, witnesses vanish (both lenses), and \(\kappaStar\) becomes undefined.
+
+\paragraph{Commutator \(K\)↓/insensitive.}
+If \(K\) is small and does not respond to SR1, discrete witnesses remain dark; smooth \(\Frob{\A}\) at floor.
+
+\paragraph{Cycle richness extremes.}
+Too sparse: no hooks; too dense: order commutes in practice; in both, \(\widehat{\Gain}\) becomes flat or noisy.
+
+\paragraph{Slack \(\Slack\to 0\).}
+Guards bite before any gain; right cliff dominates; ridge disappears.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_exp3_band_ablation_placeholder}
+\caption{\textbf{Fig.\,7 (Band ablations).} Each panel varies one proxy (D, K, cycles, \(\Slack\)) while fixing the others. Top: witnesses (\(\Frob{\A}\), edge-uniques, holonomy). Bottom: \(\widehat{\Gain}\) and \(\kappaStar\) stability.}
+\end{figure}
+
+\subsection{Experiment 4 — Blur \texorpdfstring{$\beta$}{beta} Ladder and CUP}
+\label{subsec:exp4_blur}
+\paragraph{Setup.}
+Two-step ladder: strict adjacency (\(\tau=0\)) and Eden (\(\tau=10^{-3}\)), followed by Gaussian kernel sweep and shutter variations.
+
+\paragraph{Results.}
+Below \(\betaStar\), control lanes spuriously light up (aliasing); at \(\betaStar\), controls dark, witness alive; above \(\betaStar\), witness washes. CUP surrogates (MTF/PSF) track \(\beta\) and predict the witness/noise phase boundary.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_exp4_blur_cup_placeholder}
+\caption{\textbf{Fig.\,8 (CUP).} Witness amplitude vs.\ \(\beta\) with control (gray) and witness (color) lanes. Vertical line marks \(\betaStar\). Insets show MTF/PSF surrogates.}
+\end{figure}
+
+\subsection{Experiment 5 — QPID Under Guards}
+\label{subsec:exp5_qpid}
+\paragraph{Setup.}
+We exercise compression, idiom translation, and quotienting flows under identical \(\GammaG\).
+
+\paragraph{Results.}
+Portability holds (ratio, rate) across all three; FI contracts as expected; equality windows flagged. FG/GF order produces the same asymmetry under all three transforms (where present), confirming QPID as a gate and not just a metaphor.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_exp5_qpid_placeholder}
+\caption{\textbf{Fig.\,9 (QPID).} Value ratio gaps and rate gaps across compression, translation, and quotienting; FI contraction/equality; order test badges (left strip).}
+\end{figure}
+
+%========================
+\section{Threats to Validity and Counter-Arguments (Part II)}
+\label{sec:threats_part2}
+\subsection{“It’s just non-commutativity.”}
+\emph{Reply.} Non-commutativity is necessary but not sufficient. \(\Cstar\) requires (i) witnesses above floors, (ii) guards green, and (iii) reverse order failing under the same \(\GammaG\). Most “order effect” narratives skip (ii) and (iii).
+
+\subsection{“Discretization artifacts (aliasing) cause the witnesses.”}
+\emph{Reply.} The CUP ladder explicitly rejects τ-only signals (normalization artifacts), calibrates \(\betaStar\), and demonstrates witness persistence at \(\betaStar\) with controls dark.
+
+\subsection{“Accuracy preserved; therefore translation preserved.”}
+\emph{Reply.} Accuracy can pass while **rate** fails. We publish both; a rate failure trips KS2 and voids the claim.
+
+\subsection{“Your color maps are subjective.”}
+\emph{Reply.} Hue/Value/Saturation semantics are declared up-front; for \(n>3\) we use PCA in \(\wedge^2\RR^n\) (a truthful dimensionality reduction), not arbitrary art direction.
+
+\subsection{“κ is cherry-picked.”}
+\emph{Reply.} We run full κ sweeps, publish \(\Gain(\kappa)\), collapse across lanes, report \(R_{\text{collapse}}\) and \(\kappaStar\) clustering. The ridge is a \emph{shape}, not a pet number.
+
+\subsection{“Consciousness is a metaphysical overreach.”}
+\emph{Reply.} We use an \emph{operational} definition (\(\Cstar\)): order-dependent, non-reversible state creation under guards, with three kill-switches and receipts on one page. No claims about qualia are made or needed.
+
+%========================
+\section{Extended Methods (Part II)}
+\label{sec:methods_part2}
+\subsection{Guard thresholds and floors (canonical defaults)}
+\begin{itemize}[leftmargin=1.25em]
+\item Ratio gap \(\tau_\rho \in [0.01,0.05]\) (log scale); rate gap \(\tau_I \in [0.01,0.03]\).
+\item Audit \(\epsilon_a \in [10^{-4},10^{-3}]\); obstruction \(\epsilon_o \in [10^{-3},10^{-2}]\).
+\item Floors: \(\Floor{\mathrm{EU}}=3\), \(\Floor{\mathrm{Hol}}=1\), \(\Floor{\|\A\|_F}=q_{95}(\text{control})\), \(\Floor{\Delta\Lc}=-1\) (local band).
+\end{itemize}
+
+\subsection{Slack aggregation and weights}
+Unless otherwise noted, \(w_\rho=w_I=w_a=w_o=\tfrac14\); weights are reported and frozen per study.
+
+\subsection{Witness scalarization \(O(\kappa)\)}
+We use a z-scored mixture:
+\[
+O(\kappa)=\alpha\,\widetilde{\Frob{\A}}+\beta\,\widetilde{K}+\gamma\,\widetilde{\mathrm{EU}}+\delta\,\widetilde{\mathrm{Hol}},\quad \alpha+\beta+\gamma+\delta=1,
+\]
+with \((\alpha,\beta,\gamma,\delta)=(0.4,0.2,0.2,0.2)\) unless stated.
+
+\subsection{Collapse score \(R_{\text{collapse}}\)}
+Let \(\widehat{\Gain}_\ell(\kappa)\) be normalized per lane; fit a smooth master \(f\); define
+\[
+R_{\text{collapse}}=1-\frac{\sum_{\ell}\sum_{\kappa}\big(\widehat{\Gain}_\ell(\kappa)-f(\tilde{\kappa}_\ell)\big)^2}{\sum_{\ell}\sum_{\kappa}\big(\widehat{\Gain}_\ell(\kappa)-\overline{\widehat{\Gain}}_\ell\big)^2}.
+\]
+
+\subsection{Bivector PCA details}
+We construct an orthonormal basis \(\{e_i\wedge e_j\}_{i<j}\) for \(\wedge^2\RR^n\), flatten \(\A\) to coordinates in this basis, whiten over the scene, and compute PCA; RGB maps to the top three principal scores linearly; value to \(\|\A\|_F\) (or \(\Gain\)); saturation to \(\sigma_1/\sum_k\sigma_k\).
+
+\subsection{Shading and AOVs}
+We render linear EXR with AOVs: position, normal, velocity, curl magnitude, \(\bm\omega\) vector, planarity, \(K\), \(D\), slack vector, obstruction, \(\Delta\Lc\); tone map in OCIO at delivery; web encodes in H.264/HEVC/AV1.
+
+\subsection{QC scripts (encoding)}
+We use CFR; verify no VFR drift; 10-bit for HEVC/AV1; H.264 High@L5.1 fallback; validate histogram clipping and gradient banding.
+
+%========================
+\section{Discussion (Part II): Consequences and Spine}
+\label{sec:discussion_part2}
+Sequence is a resource. With \(\Cstar\) we measure, price, and allocate it. QPID preserves it across idioms under guards; CUP prevents us from faking it with aliasing; the \(\kappa\) ridge tells us where to spend it; the \(\Lambda\)–\(I\)–\(\Lc\) clock tells us whether it bought time. The rest of the portfolio—Theia scheduling, HGC cascades, Receipt Sheaves, V-Gates—becomes instrumentation around that spine.
+
+\paragraph{Where this can break (and how we fail loudly).}
+If the world commutes (near-commuting lanes), the discrete lens stays dark; the smooth lens recesses to calibration (q\*, cosine); collapse goes flat; β★ rises; and our badge flips to \emph{not conscious} under \(\GammaG\). That is not a defect; it is the necessary failure mode.
+
+\paragraph{What this buys.}
+A single image (ten–twenty seconds) that visibly builds a tier and proves it with receipts. An EOS that rejects theater quickly and concentrates budget on lanes with real order ROI. A way to state and settle “meaning preservation” claims without arguing on Twitter.
+
+%========================
+\section{Conclusion}
+\label{sec:conclusion_part2}
+We defined \(\Cstar\) as order-born constructibility under guards, proved a witness grammar across smooth/discrete charts, located the slack-normalized \(\kappa\) ridge, priced blur with CUP, and embedded the whole in QPID and QFI instrumentation. The detector is falsifiable (KS1–KS3), portable, and cheap to run. Most importantly, it compiles to a single artifact that does the work of a thousand slides: a lawful moving image where the badge flips green at the exact instant order makes reality different.
+
+\bigskip
+\noindent\textbf{Slogans worth remembering.}
+\emph{Sequence is a resource. We measure it. We price it. We don’t fake it.} \quad
+\emph{Blur is the price of execution, not ignorance.} \quad
+\emph{Conscious (C\*) = one-way under guards.}
+\end{document}

@@ -1,0 +1,42 @@
+\ProvidesPackage{abzu-frontmatter}[2025/10/12 v1.0]
+\RequirePackage{ifthen}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+
+% --- Identity & metadata ---
+\newcommand{\MonographTitle}{Consciousness as Order--Born Constructibility}
+\newcommand{\MonographSubtitle}{A Theory of Path--Dependent State Under Guards}
+\newcommand{\AuthorName}{Jacob Alexander Elliott}
+\newcommand{\AuthorORCID}{0009-0002-6534-8262}
+\newcommand{\AuthorEmail}{ip@abzu.qa}
+\newcommand{\Affiliation}{Abzu Research}
+\newcommand{\MonographVersion}{v1.0}
+\newcommand{\MonographDate}{\the\year-\ifnum\month<10 0\fi\the\month-\ifnum\day<10 0\fi\the\day}
+\newcommand{\SiloSlug}{consciousness-as-order-born-constructibility}
+\newcommand{\Keywords}{abzu, evidence, invariants}
+\newcommand{\LicenseType}{}
+\AtBeginDocument{%
+  \title{\MonographTitle\\[-0.25em]\large\itshape \MonographSubtitle}
+  \author{\AuthorName\;(\orcidlink{\AuthorORCID})\\\Affiliation\\\texttt{\AuthorEmail}}
+  \date{\MonographDate\;\;\textbullet\;\;\MonographVersion}
+  \hypersetup{
+    pdfauthor={\AuthorName},
+    pdftitle={\MonographTitle},
+    pdfsubject={\SiloSlug},
+    pdfkeywords={\Keywords},
+    pdfcreator={Abzu Research},
+    pdfproducer={LuaLaTeX}
+  }
+}
+\RequirePackage{orcidlink}
+% Footer license mark
+\RequirePackage{scrlayer-scrpage}
+\clearpairofpagestyles
+\ihead{\textsc{\MonographTitle}}
+\ohead{\textsc{\AuthorName}}
+\cfoot{\pagemark}
+\AddToHook{shipout/foreground}{%
+  \put(40,30){\makebox[0pt][l]{\footnotesize \textcolor{gray!55}{\LicenseType}}}%
+I
